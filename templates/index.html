@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cat vs Dog Classifier</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Cat or Dog?</h1>
+
+        <p>
+            Upload a picture of a cat or dog and
+            the AI model will classify your image.
+        </p>
+
+        <form id="uploadForm">
+
+            <label for="imageInput">
+                Select an image:
+            </label>
+
+            <input
+                type="file"
+                id="imageInput"
+                name="image"
+                accept="image/jpeg,image/png"
+                required
+            >
+
+            <p class="file-info">
+                Supported formats: JPEG and PNG.
+                Maximum file size: 5 MB.
+            </p>
+
+            <img id="preview"
+                 alt="Uploaded image preview"
+                 hidden>
+
+            <button type="submit" id="submitButton">
+                Classify Image
+            </button>
+
+        </form>
+
+        <div id="result" role="status"></div>
+
+        <p class="disclaimer">
+            This model is designed to classify images
+            containing cats or dogs only.
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
